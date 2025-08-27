@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LevelUp Gaming Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #000000;
+            color: #FFFFFF;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(0, 0, 0, 0.95);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #FFFFFF;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            font-weight: 900;
+            color: #FFFFFF;
+            text-shadow: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #FFFFFF;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #FFFFFF;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: none;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            padding: 0.5rem;
+            border: 1px solid #FFFFFF;
+            border-radius: 50%;
+            background: none;
+            transition: transform 0.3s ease;
+            color: #FFFFFF;
+            font-size: 1.5rem;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #FF0000;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .user-points {
+            background: none;
+            border: 1px solid #FFFFFF;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: #FFFFFF;
+        }
+        
+        /* Login Form Styles */
+        .login-container {
+            max-width: 500px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .login-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: none;
+            -webkit-background-clip: unset;
+            -webkit-text-fill-color: #FFFFFF;
+            background-clip: unset;
+            color: #FFFFFF;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: #D3D3D3;
+            margin-bottom: 2rem;
+        }
+
+        .mode-toggle {
+            display: flex;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .mode-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            color: #D3D3D3;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .mode-btn.active {
+            background: none;
+            border: 1px solid #FFFFFF;
+            color: white;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #D3D3D3;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #FFFFFF;
+            box-shadow: none;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(211, 211, 211, 0.6);
+        }
+
+        .duoc-section {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #FFFFFF;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        .duoc-title {
+            color: #FFFFFF;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .referral-section {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #FFFFFF;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .referral-title {
+            color: #FFFFFF;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .age-verification {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            color: #D3D3D3;
+        }
+
+        .age-verification input[type="checkbox"] {
+            width: auto;
+            transform: scale(1.2);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: none;
+            border: 2px solid #FFFFFF;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: none;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .submit-btn:disabled {
+            background: #666;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .form-links {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .form-links a {
+            color: #FFFFFF;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .form-links a:hover {
+            color: #D3D3D3;
+        }
+        
+        .success-message {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #FFFFFF;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+            text-align: center;
+            display: none;
+            color: #FFFFFF;
+        }
+        
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            flex: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            background: none;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: none;
+            -webkit-background-clip: unset;
+            -webkit-text-fill-color: #FFFFFF;
+            background-clip: unset;
+            color: #FFFFFF;
+            animation: none;
+        }
+
+        @keyframes none {
+            /* Remove glow animation */
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #D3D3D3;
+        }
+
+        /* Categories Filter */
+        .categories-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            justify-content: center;
+        }
+
+        .category-btn {
+            background: none;
+            border: 1px solid #FFFFFF;
+            color: #FFFFFF;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: #FFFFFF;
+            transform: translateY(0);
+            box-shadow: none;
+        }
+
+        /* Products Grid */
+        .products-section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #FFFFFF;
+            text-shadow: none;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: #FFFFFF;
+            box-shadow: none;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #FFFFFF;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            opacity: 1;
+            color: #FFFFFF;
+        }
+
+        .product-card h3 {
+            font-family: 'Orbitron', monospace;
+            color: #FFFFFF;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .product-code {
+            color: #D3D3D3;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-description {
+            color: #D3D3D3;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .add-to-cart-btn {
+            flex: 1;
+            background: none;
+            border: 1px solid #FFFFFF;
+            padding: 0.8rem 1rem;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: translateY(0);
+            box-shadow: none;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quantity-btn {
+            background: none;
+            border: 1px solid #FFFFFF;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #FFFFFF;
+            color: white;
+            padding: 0.3rem;
+            border-radius: 5px;
+        }
+
+        /* Cart Modal */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-content {
+            background: #000000;
+            border: 2px solid #FFFFFF;
+            border-radius: 15px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: #FFFFFF;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .cart-item-info h4 {
+            color: #FFFFFF;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            color: #FFFFFF;
+            font-weight: bold;
+        }
+
+        .cart-total {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 2px solid #FFFFFF;
+        }
+
+        .total-price {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+        }
+
+        .checkout-btn {
+            background: none;
+            border: 2px solid #FFFFFF;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkout-btn:hover {
+            transform: scale(1.05);
+            box-shadow: none;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #FFFFFF;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            z-index: 3000;
+            font-weight: bold;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-card {
+            animation: slideIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">LEVELUP STORE</div>
+            <ul class="nav-links">
+                <li><a href="#home">Inicio</a></li>
+                <li><a href="#products">Productos</a></li>
+                <li><a href="#events" onclick="showEvents()">Eventos</a></li>
+                <li><a href="#support" onclick="openSupport()">Soporte</a></li>
+                <li><a href="#login" onclick="showLogin()">Login</a></li>
+            </ul>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <div class="user-points">
+                    <span id="userPoints">1,250</span> Puntos LevelUp
+                </div>
+                <div class="cart-icon" onclick="toggleCart()">
+                    Carrito
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container" id="main-content">
+        <section class="hero" id="home">
+            <h1>Bienvenido a LevelUp Gaming Store</h1>
+            <p>La tienda definitiva para gamers. Productos auténticos, puntos LevelUp y descuentos exclusivos.</p>
+        </section>
+
+        <section class="products-section" id="products">
+            <h2 class="section-title">Catálogo de Productos</h2>
+            
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <input type="text" id="searchInput" placeholder="Buscar productos..." 
+                        style="padding: 0.8rem; width: 300px; background: rgba(255,255,255,0.1); border: 1px solid #FFFFFF; border-radius: 25px; color: white; margin-right: 1rem;">
+                <button onclick="searchProducts()" style="background: none; border: 1px solid #FFFFFF; padding: 0.8rem 1.5rem; border-radius: 25px; color: white; cursor: pointer;">
+                    Buscar
+                </button>
+            </div>
+            
+            <div class="categories-filter">
+                <button class="category-btn active" onclick="filterProducts('all')">Todos</button>
+                <button class="category-btn" onclick="filterProducts('Juegos de Mesa')">Juegos de Mesa</button>
+                <button class="category-btn" onclick="filterProducts('Accesorios')">Accesorios</button>
+                <button class="category-btn" onclick="filterProducts('Consolas')">Consolas</button>
+                <button class="category-btn" onclick="filterProducts('Computadores Gamers')">PC Gamers</button>
+                <button class="category-btn" onclick="filterProducts('Sillas Gamers')">Sillas</button>
+                <button class="category-btn" onclick="filterProducts('Mouse')">Mouse</button>
+                <button class="category-btn" onclick="filterProducts('Mousepad')">Mousepad</button>
+                <button class="category-btn" onclick="filterProducts('Poleras Personalizadas')">Ropa</button>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+            </div>
+        </section>
+    </main>
+
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Carrito de Compras</h2>
+                <button class="close-cart" onclick="toggleCart()">×</button>
+            </div>
+            <div id="cartItems">
+            </div>
+            <div class="cart-total">
+                <div class="total-price" id="totalPrice">$0 CLP</div>
+                <button class="checkout-btn" onclick="checkout()">Proceder al Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="login-modal" id="loginModal">
+        <div class="login-container">
+            <h1 class="login-title">Bienvenido</h1>
+            <p class="login-subtitle">Accede a tu cuenta gaming</p>
+            <button class="close-cart" onclick="hideLogin()" style="position: absolute; top: 20px; right: 20px; font-size: 3rem;">×</button>
+
+            <div class="mode-toggle">
+                <button class="mode-btn active" id="loginBtn" onclick="switchMode('login')">
+                    Iniciar Sesión
+                </button>
+                <button class="mode-btn" id="registerBtn" onclick="switchMode('register')">
+                    Registrarse
+                </button>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required 
+                           placeholder="tu@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Contraseña:</label>
+                    <input type="password" id="password" name="password" required 
+                           placeholder="Tu contraseña">
+                </div>
+
+                <div id="registerFields" style="display: none;">
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirmar Contraseña:</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" 
+                               placeholder="Confirma tu contraseña">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="name">Nombre Completo:</label>
+                        <input type="text" id="name" name="name" 
+                               placeholder="Tu nombre completo">
+                    </div>
+
+                    <div class="age-verification">
+                        <input type="checkbox" id="ageCheck" required>
+                        <label for="ageCheck">Confirmo que soy mayor de 18 años</label>
+                    </div>
+
+                    <div class="duoc-section">
+                        <div class="duoc-title"> ¿Eres estudiante de Duoc?</div>
+                        <p>¡Obtén un 20% de descuento de por vida con tu email @duoc.cl!</p>
+                    </div>
+
+                    <div class="referral-section">
+                        <div class="referral-title"> Código de Referido</div>
+                        <div class="form-group">
+                            <input type="text" id="referralCode" name="referralCode" 
+                                   placeholder="Código de referido (opcional)"
+                                   style="margin-top: 0.5rem;">
+                        </div>
+                        <small style="color: #D3D3D3;">
+                            ¡Gana 500 puntos LevelUp extra si tienes un código!
+                        </small>
+                    </div>
+                </div>
+
+                <div class="success-message" id="successMessage">
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    Iniciar Sesión
+                </button>
+
+                <div class="form-links">
+                    <a href="#" onclick="alert('Función próximamente disponible')">
+                        ¿Olvidaste tu contraseña?
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // Datos de productos
+        const products = [
+            {
+                code: 'JM001',
+                category: 'Juegos de Mesa',
+                name: 'Catan',
+                price: 29990,
+                description: 'Un clásico juego de estrategia donde los jugadores compiten por colonizar y expandirse en la isla de Catan. Ideal para 3-4 jugadores y perfecto para noches de juego en familia o con amigos.'
+                
+            },
+            {
+                code: 'JM002',
+                category: 'Juegos de Mesa',
+                name: 'Carcassonne',
+                price: 24990,
+                description: 'Un juego de colocación de fichas donde los jugadores construyen el paisaje alrededor de la fortaleza medieval de Carcassonne. Ideal para 2-5 jugadores y fácil de aprender.'
+                
+            },
+            {
+                code: 'AC001',
+                category: 'Accesorios',
+                name: 'Controlador Inalámbrico Xbox Series X',
+                price: 59990,
+                description: 'Ofrece una experiencia de juego cómoda con botones mapeables y una respuesta táctil mejorada. Compatible con consolas Xbox y PC.'
+                
+            },
+            {
+                code: 'AC002',
+                category: 'Accesorios',
+                name: 'Auriculares Gamer HyperX Cloud II',
+                price: 79990,
+                description: 'Proporcionan un sonido envolvente de calidad con un micrófono desmontable y almohadillas de espuma viscoelástica para mayor comodidad durante largas sesiones de juego.'
+                
+            },
+            {
+                code: 'CO001',
+                category: 'Consolas',
+                name: 'PlayStation 5',
+                price: 549990,
+                description: 'La consola de última generación de Sony, que ofrece gráficos impresionantes y tiempos de carga ultrarrápidos para una experiencia de juego inmersiva.'
+                
+            },
+            {
+                code: 'CG001',
+                category: 'Computadores Gamers',
+                name: 'PC Gamer ASUS ROG Strix',
+                price: 1299990,
+                description: 'Un potente equipo diseñado para los gamers más exigentes, equipado con los últimos componentes para ofrecer un rendimiento excepcional en cualquier juego.'
+                
+            },
+            {
+                code: 'SG001',
+                category: 'Sillas Gamers',
+                name: 'Silla Gamer Secretlab Titan',
+                price: 349990,
+                description: 'Diseñada para el máximo confort, esta silla ofrece un soporte ergonómico y personalización ajustable para sesiones de juego prolongadas.',
+                
+            },
+            {
+                code: 'MS001',
+                category: 'Mouse',
+                name: 'Mouse Gamer Logitech G502 HERO',
+                price: 49990,
+                description: 'Con sensor de alta precisión y botones personalizables, este mouse es ideal para gamers que buscan un control preciso y personalización.'
+                
+            },
+            {
+                code: 'MP001',
+                category: 'Mousepad',
+                name: 'Mousepad Razer Goliathus Extended Chroma',
+                price: 29990,
+                description: 'Ofrece un área de juego amplia con iluminación RGB personalizable, asegurando una superficie suave y uniforme para el movimiento del mouse.'
+                
+            },
+            {
+                code: 'PP001',
+                category: 'Poleras Personalizadas',
+                name: 'Polera Gamer Personalizada \'Level-Up\'',
+                price: 14990,
+                description: 'Una camiseta cómoda y estilizada, con la posibilidad de personalizarla con tu gamer tag o diseño favorito.'
+                
+            }
+        ];
+
+        // Variables de estado
+        let currentMode = 'login';
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let userPoints = parseInt(localStorage.getItem('userPoints')) || 1250;
+        let isDuocUser = JSON.parse(localStorage.getItem('isDuocUser')) || false;
+
+        // Cargar productos
+        function loadProducts(filter = 'all') {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+            
+            const filteredProducts = filter === 'all' 
+                ? products 
+                : products.filter(p => p.category === filter);
+
+            filteredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <div class="product-image">${product.name}</div>
+                    <h3>${product.name}</h3>
+                    <div class="product-code">Código: ${product.code}</div>
+                    <p class="product-description">${product.description}</p>
+                    <div class="product-price">$${product.price.toLocaleString()} CLP</div>
+                    <div class="product-actions">
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="changeQuantity('${product.code}', -1)">-</button>
+                            <input class="quantity-input" id="qty-${product.code}" value="1" min="1" readonly>
+                            <button class="quantity-btn" onclick="changeQuantity('${product.code}', 1)">+</button>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('${product.code}')">
+                            Agregar al Carrito
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(productCard);
+            });
+        }
+
+        // Filtrar productos
+        function filterProducts(category) {
+            currentFilter = category;
+            
+            // Update active button
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            loadProducts(category);
+        }
+
+        // Control de cantidad
+        function changeQuantity(productCode, change) {
+            const input = document.getElementById(`qty-${productCode}`);
+            const newValue = parseInt(input.value) + change;
+            if (newValue >= 1) {
+                input.value = newValue;
+            }
+        }
+
+        // Agregar al carrito
+        function addToCart(productCode) {
+            const product = products.find(p => p.code === productCode);
+            const quantity = parseInt(document.getElementById(`qty-${productCode}`).value);
+            
+            const existingItem = cart.find(item => item.code === productCode);
+            
+            if (existingItem) {
+                existingItem.quantity += quantity;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: quantity
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            showNotification(`${product.name} agregado al carrito!`);
+        }
+
+        // Actualizar contador del carrito
+        function updateCartCount() {
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        // Toggle carrito
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            const isVisible = modal.style.display === 'flex';
+            
+            if (isVisible) {
+                modal.style.display = 'none';
+            } else {
+                updateCartDisplay();
+                modal.style.display = 'flex';
+            }
+        }
+
+        // Actualizar visualización del carrito
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cartItems');
+            const totalPrice = document.getElementById('totalPrice');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; color: #D3D3D3;">Tu carrito está vacío</p>';
+                totalPrice.textContent = '$0 CLP';
+                return;
+            }
+            
+            cartItems.innerHTML = '';
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <p>Cantidad: ${item.quantity}</p>
+                        <p class="cart-item-price">$${itemTotal.toLocaleString()} CLP</p>
+                    </div>
+                    <button onclick="removeFromCart('${item.code}')" 
+                             style="background: none; border: 1px solid #FF0000; color: #FF0000; padding: 0.5rem; border-radius: 5px; cursor: pointer;">
+                        Eliminar
+                    </button>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+            
+            // Aplicar descuento Duoc si el usuario es de Duoc
+            const finalTotal = isDuocUser ? total * 0.8 : total;
+            totalPrice.textContent = `$${finalTotal.toLocaleString()} CLP`;
+            
+            if (isDuocUser) {
+                const discountAmount = total - finalTotal;
+                const discountMessage = document.createElement('p');
+                discountMessage.style.color = '#FFFFFF';
+                discountMessage.style.textAlign = 'center';
+                discountMessage.textContent = `(20% de descuento Duoc aplicado: - $${discountAmount.toLocaleString()} CLP)`;
+                cartItems.appendChild(discountMessage);
+            }
+        }
+
+        // Remover del carrito
+        function removeFromCart(productCode) {
+            cart = cart.filter(item => item.code !== productCode);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            updateCartDisplay();
+        }
+
+        // Checkout
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Tu carrito está vacío');
+                return;
+            }
+            
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const finalTotal = isDuocUser ? subtotal * 0.8 : subtotal;
+            const pointsEarned = Math.floor(finalTotal / 1000); // 1 punto por cada $1000
+            
+            alert(`¡Compra realizada con éxito!\nTotal: $${finalTotal.toLocaleString()} CLP\nPuntos LevelUp ganados: ${pointsEarned}\n\n¡Gracias por tu compra!`);
+            
+            userPoints += pointsEarned;
+            localStorage.setItem('userPoints', userPoints);
+            document.getElementById('userPoints').textContent = userPoints.toLocaleString();
+            
+            cart = [];
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            toggleCart();
+        }
+
+        // Funcionalidad de Login y Registro
+        function switchMode(mode) {
+            currentMode = mode;
+            const loginBtn = document.getElementById('loginBtn');
+            const registerBtn = document.getElementById('registerBtn');
+            const registerFields = document.getElementById('registerFields');
+            const submitBtn = document.getElementById('submitBtn');
+            const successMessage = document.getElementById('successMessage');
+            
+            successMessage.style.display = 'none';
+            
+            if (mode === 'login') {
+                loginBtn.classList.add('active');
+                registerBtn.classList.remove('active');
+                registerFields.style.display = 'none';
+                submitBtn.textContent = 'Iniciar Sesión';
+                document.getElementById('confirmPassword').required = false;
+                document.getElementById('name').required = false;
+                document.getElementById('ageCheck').required = false;
+            } else {
+                loginBtn.classList.remove('active');
+                registerBtn.classList.add('active');
+                registerFields.style.display = 'block';
+                submitBtn.textContent = 'Crear Cuenta';
+                document.getElementById('confirmPassword').required = true;
+                document.getElementById('name').required = true;
+                document.getElementById('ageCheck').required = true;
+            }
+        }
+
+        function handleLogin(email, password) {
+            const successMessage = document.getElementById('successMessage');
+            const isDuocEmail = email.includes('@duoc.cl');
+            
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('userEmail', email);
+            localStorage.setItem('isDuocUser', JSON.stringify(isDuocEmail));
+            
+            let message = '¡Login exitoso! Bienvenido de vuelta.';
+            if (isDuocEmail) {
+                message += '<br> ¡Descuento Duoc del 20% activado!';
+            }
+            
+            successMessage.innerHTML = `<strong> ${message}</strong><br>Redirigiendo...`;
+            successMessage.style.display = 'block';
+            
+            setTimeout(() => {
+                window.location.reload();
+            }, 2000);
+        }
+
+        function handleRegister(email, password, confirmPassword, name, ageCheck, referralCode) {
+            const successMessage = document.getElementById('successMessage');
+            
+            if (!ageCheck) {
+                alert('Debes ser mayor de 18 años para registrarte');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Las contraseñas no coinciden');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('La contraseña debe tener al menos 6 caracteres');
+                return;
+            }
+            
+            const isDuocEmail = email.includes('@duoc.cl');
+            let initialPoints = 1000;
+            if (referralCode) {
+                initialPoints += 500;
+            }
+            
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('userEmail', email);
+            localStorage.setItem('userName', name);
+            localStorage.setItem('isDuocUser', JSON.stringify(isDuocEmail));
+            localStorage.setItem('userPoints', initialPoints);
+            localStorage.setItem('referralCode', referralCode || '');
+            
+            let message = `¡Registro exitoso! Bienvenido ${name}.`;
+            if (isDuocEmail) {
+                message += '<br> ¡Descuento Duoc del 20% de por vida activado!';
+            }
+            if (referralCode) {
+                message += '<br> ¡500 puntos LevelUp bonificados por código de referido!';
+            }
+            message += `<br> Puntos iniciales: ${initialPoints.toLocaleString()}`;
+            
+            successMessage.innerHTML = `<strong> ${message}</strong><br>Redirigiendo a tu perfil...`;
+            successMessage.style.display = 'block';
+            
+            setTimeout(() => {
+                window.location.reload();
+            }, 3000);
+        }
+
+        // Lógica de navegación y modales
+        function showLogin() {
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+
+        function hideLogin() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+
+        function searchProducts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+            
+            const filteredProducts = products.filter(product => 
+                product.name.toLowerCase().includes(searchTerm) ||
+                product.description.toLowerCase().includes(searchTerm) ||
+                product.category.toLowerCase().includes(searchTerm)
+            );
+            
+            if (filteredProducts.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; color: #D3D3D3; grid-column: 1/-1;">No se encontraron productos</p>';
+                return;
+            }
+            
+            filteredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <h3>${product.name}</h3>
+                    <div class="product-code">Código: ${product.code}</div>
+                    <p class="product-description">${product.description}</p>
+                    <div class="product-price">${product.price.toLocaleString()} CLP</div>
+                    <div class="product-actions">
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="changeQuantity('${product.code}', -1)">-</button>
+                            <input class="quantity-input" id="qty-${product.code}" value="1" min="1" readonly>
+                            <button class="quantity-btn" onclick="changeQuantity('${product.code}', 1)">+</button>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addToCart('${product.code}')">
+                            Agregar al Carrito
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(productCard);
+            });
+        }
+
+        function openSupport() {
+            const message = encodeURIComponent("Hola! Necesito soporte técnico para productos gaming. ¿Pueden ayudarme?");
+            const whatsappUrl = `https://wa.me/56912345678?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        function getUserLevel(points) {
+            if (points < 1000) return { level: 'Noob', color: '#FFFFFF', nextLevel: 1000 };
+            if (points < 5000) return { level: 'Gamer', color: '#FFFFFF', nextLevel: 5000 };
+            if (points < 10000) return { level: 'Pro', color: '#FFFFFF', nextLevel: 10000 };
+            if (points < 25000) return { level: 'Expert', color: '#FFFFFF', nextLevel: 25000 };
+            return { level: 'Legend', color: '#FFFFFF', nextLevel: null };
+        }
+
+        function updateUserLevel() {
+            const levelInfo = getUserLevel(userPoints);
+            const pointsElement = document.getElementById('userPoints');
+            pointsElement.style.background = 'none';
+            pointsElement.style.borderColor = '#FFFFFF';
+            pointsElement.style.color = '#FFFFFF';
+            pointsElement.title = `Nivel: ${levelInfo.level}`;
+            pointsElement.textContent = userPoints.toLocaleString();
+        }
+
+        const events = [
+            {
+                name: "Torneo Nacional de LoL",
+                location: "Santiago Centro",
+                date: "2025-09-15",
+                points: 1000,
+                description: "Participa en el torneo más grande de League of Legends en Chile"
+            },
+            {
+                name: "Gaming Expo Chile",
+                location: "Estación Maipú",
+                date: "2025-10-20",
+                points: 500,
+                description: "La exposición gaming más importante del país"
+            },
+            {
+                name: "Campeonato Counter-Strike",
+                location: "Las Condes",
+                date: "2025-11-05",
+                points: 750,
+                description: "Compite en CS:GO y gana puntos LevelUp"
+            }
+        ];
+
+        function showEvents() {
+            let eventsHTML = '<h2>Eventos Gaming en Chile</h2>';
+            events.forEach(event => {
+                eventsHTML += `
+                    <div style="background: rgba(255,255,255,0.1); padding: 1rem; margin: 1rem 0; border-radius: 10px; border: 1px solid #FFFFFF;">
+                        <h3 style="color: #FFFFFF;">${event.name}</h3>
+                        <p><strong> Ubicación:</strong> ${event.location}</p>
+                        <p><strong> Fecha:</strong> ${event.date}</p>
+                        <p><strong> Puntos LevelUp:</strong> ${event.points}</p>
+                        <p style="color: #D3D3D3;">${event.description}</p>
+                        <button onclick="registerForEvent('${event.name}')" style="background: none; border: 1px solid #FFFFFF; padding: 0.5rem 1rem; border-radius: 20px; color: white; cursor: pointer;">
+                            Participar
+                        </button>
+                    </div>
+                `;
+            });
+            alert(eventsHTML);
+        }
+
+        function registerForEvent(eventName) {
+            alert(`¡Te has registrado para: ${eventName}!\n\nRecibirás una confirmación por email con todos los detalles del evento.`);
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => notification.classList.add('show'), 100);
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Event Listeners
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (currentMode === 'login') {
+                handleLogin(email, password);
+            } else {
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                const name = document.getElementById('name').value;
+                const ageCheck = document.getElementById('ageCheck').checked;
+                const referralCode = document.getElementById('referralCode').value;
+                handleRegister(email, password, confirmPassword, name, ageCheck, referralCode);
+            }
+        });
+        
+        document.getElementById('email').addEventListener('input', function(e) {
+            const email = e.target.value;
+            const duocSection = document.querySelector('.duoc-section');
+            if (email.includes('@duoc.cl')) {
+                duocSection.style.background = 'rgba(255, 255, 255, 0.2)';
+                duocSection.style.borderColor = '#FFFFFF';
+                duocSection.innerHTML = `
+                    <div class="duoc-title"> ¡Email Duoc detectado!</div>
+                    <p style="color: #FFFFFF;"><strong>¡Descuento del 20% de por vida activado automáticamente!</strong></p>
+                `;
+            } else {
+                duocSection.style.background = 'rgba(255, 255, 255, 0.1)';
+                duocSection.style.borderColor = '#FFFFFF';
+                duocSection.innerHTML = `
+                    <div class="duoc-title"> ¿Eres estudiante de Duoc?</div>
+                    <p>¡Obtén un 20% de descuento de por vida con tu email @duoc.cl!</p>
+                `;
+            }
+        });
+        
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            if (confirmPassword && password !== confirmPassword) {
+                this.style.borderColor = '#FF6B6B';
+                this.style.boxShadow = 'none';
+            } else {
+                this.style.borderColor = 'rgba(255, 255, 255, 0.3)';
+                this.style.boxShadow = 'none';
+            }
+        });
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProducts();
+            updateUserLevel();
+            updateCartCount();
+
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (isLoggedIn === 'true') {
+                isDuocUser = JSON.parse(localStorage.getItem('isDuocUser'));
+                userPoints = parseInt(localStorage.getItem('userPoints'));
+                const userEmail = localStorage.getItem('userEmail');
+                document.getElementById('userPoints').textContent = userPoints.toLocaleString();
+                const welcomeMessage = document.createElement('div');
+                welcomeMessage.style.textAlign = 'center';
+                welcomeMessage.style.marginTop = '20px';
+                welcomeMessage.innerHTML = `
+                    <p style="color: #FFFFFF; font-weight: bold;">¡Bienvenido de vuelta, ${userEmail.split('@')[0]}!</p>
+                    <button onclick="logout()" style="background: none; border: 1px solid #FF6B6B; padding: 0.5rem 1rem; border-radius: 15px; color: #FF6B6B; cursor: pointer; margin-top: 10px;">
+                        Cerrar Sesión
+                    </button>
+                `;
+                document.getElementById('products').prepend(welcomeMessage);
+            }
+
+            let konamiCode = [];
+            const konami = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
+            
+            document.addEventListener('keydown', function(e) {
+                konamiCode.push(e.keyCode);
+                if (konamiCode.length > konami.length) {
+                    konamiCode.shift();
+                }
+                if (konamiCode.join('') === konami.join('')) {
+                    userPoints += 10000;
+                    localStorage.setItem('userPoints', userPoints);
+                    document.getElementById('userPoints').textContent = userPoints.toLocaleString();
+                    updateUserLevel();
+                    showNotification('¡CÓDIGO KONAMI ACTIVADO! +10,000 puntos LevelUp!');
+                }
+            });
+        });
+
+        function logout() {
+            localStorage.clear();
+            window.location.reload();
+        }
+    </script>
+</body>
+</html>
